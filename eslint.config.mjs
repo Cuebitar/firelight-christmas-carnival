@@ -5,5 +5,5 @@ import nextTs from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
-  globalIgnores([".next/**", "public/vendor/**", ".firebase/**"]),
+  globalIgnores([".next/**", "public/vendor/**", "public/challenge/vendor/**", ".firebase/**"]),
 ]);

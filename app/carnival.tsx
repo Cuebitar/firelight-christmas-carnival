@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import { Camera, Check, Clock3, Gift, LockKeyhole, Monitor, Printer, Sparkle, Trophy, X } from "lucide-react";
 import { findStation, stations, type Snapshot, type Station, type StationId, type Turn } from "../lib/carnival";
 import { Scanner, SignQR } from "./qr";
+import Challenge from "./challenge";
 import Artwork from "./artwork";
 import Courtyard, { stationArt } from "./courtyard";
 
@@ -66,9 +67,25 @@ function Leaderboards({ state, projector }: { state: Snapshot; projector: boolea
 
 function FinalScore({ station, turn, busy, onComplete }: { station: Station; turn: Turn; busy: boolean; onComplete: (turn: number, score?: number) => void }) {
   const [score, setScore] = useState("");
+  const fallback = useRef<HTMLDetailsElement>(null);
   const submit = (event: FormEvent) => { event.preventDefault(); onComplete(turn.id, station.scored ? Number(score) : undefined); };
+  if (station.id === "67") return <div className="score-form">
+    <Challenge player={turn.name} disabled={busy} onScore={value => {
+      if (fallback.current) fallback.current.open = true;
+      setScore(value);
+      onComplete(turn.id, Number(value));
+    }}/>
+    <p>Save the result after the round to complete this turn and update the leaderboard.</p>
+    <details ref={fallback}>
+      <summary style={{cursor:"pointer"}}>{score ? "Review score" : "Enter a score manually"}</summary>
+      <form className="score-form" onSubmit={submit}>
+        <label>Final score<input aria-label="Final score" type="number" inputMode="numeric" min={0} max={216} step={1} required value={score} onChange={e => setScore(e.target.value)} placeholder="0–216"/></label>
+        <button className="primary" disabled={busy}>Save score and complete</button>
+      </form>
+    </details>
+  </div>;
   return <form className="score-form" onSubmit={submit}>
-    {station.scored && <label>Final score<input aria-label="Final score" type="number" inputMode="numeric" min={0} max={station.id === "star" ? 100 : undefined} step={station.id === "star" ? 5 : 1} required value={score} onChange={e => setScore(e.target.value)} placeholder={station.id === "67" ? "Total from counter app" : "0–100"}/></label>}
+    {station.scored && <label>Final score<input aria-label="Final score" type="number" inputMode="numeric" min={0} max={100} step={5} required value={score} onChange={e => setScore(e.target.value)} placeholder="0–100"/></label>}
     <button className="primary" disabled={busy}>{station.scored ? "Save score and complete" : "Complete station"}</button>
   </form>;
 }
@@ -98,6 +115,7 @@ function Crew({ state, busy, run, ready, origin }: { state: Snapshot; busy: bool
       <p>{state.closed ? "The leaderboards are frozen." : "Call the next guest, then confirm the result after they play."}</p>
     </div>
     <div className="staff-nav no-print">
+      <Challenge/>
       <button className="secondary" onClick={() => setSettings(settings === "signs" ? "none" : "signs")}><Printer size={17}/> QR signs</button>
       <button className="secondary" onClick={() => setSettings(settings === "event" ? "none" : "event")}>Event settings</button>
       <button className="quiet-link" disabled={busy} onClick={() => void run("staff-logout", {})}>Sign out</button>

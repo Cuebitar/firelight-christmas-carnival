@@ -255,8 +255,8 @@ export async function finishTurn(turnId: number, input: unknown) {
     const station = findStation(record?.station);
     if (!record || !station) throw new UserError("This turn was not found.", 404);
     const score = station.scored ? input : null;
-    if (station.scored && (typeof score !== "number" || !Number.isSafeInteger(score) || score < 0 || (station.id === "star" && (score > 100 || score === 5 || score % 5 !== 0)))) {
-      throw new UserError(station.id === "star" ? "Enter a valid basketball total from five shots, from 0 to 100." : "Enter the non-negative whole-number total shown in the counter app.");
+    if (station.scored && (typeof score !== "number" || !Number.isSafeInteger(score) || score < 0 || (station.id === "67" && score > 216) || (station.id === "star" && (score > 100 || score === 5 || score % 5 !== 0)))) {
+      throw new UserError(station.id === "star" ? "Enter a valid basketball total from five shots, from 0 to 100." : "Enter a whole number from 0 to 216 for the 67 Challenge.");
     }
     if (record.state === "done" && record.score === score) return;
 
