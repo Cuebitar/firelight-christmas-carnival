@@ -62,7 +62,7 @@ function reset(next='home'){
   else{
     say('Preparing camera…','Allow camera access and step back until both shoulders and wrists are in view.')
     $('start').disabled=true
-    camera(version)
+    void camera(version)
   }
   if(mode!=='home')loop(version)
 }
@@ -87,8 +87,9 @@ async function camera(id){
     countdown()
     $('start').disabled=false
     s.getVideoTracks()[0].onended=()=>{if(id===version&&!done)fail('Camera disconnected')}
-  }catch(e){if(id===version)fail(e.name==='NotAllowedError'?'Camera permission needed':e.name==='NotFoundError'?'No camera found':'Camera unavailable')}
+  }catch(e){if(id===version)fail(cameraErrors[e.name]??'Camera unavailable')}
 }
+const cameraErrors={NotAllowedError:'Camera permission needed',NotFoundError:'No camera found'}
 function fail(message){
   reset()
   say(message,'Check camera access in your browser and system settings, or choose keyboard mode.')
@@ -99,7 +100,12 @@ function pose(now){
   const preparing=now<begin
   ctx.clearRect(0,0,960,540)
   if(state!=='lost')game.lastVisible=now
-  if(state==='lost'){if(!preparing&&now-(game.lastVisible??begin)>350)say('Move back so your hands stay in view.','Keep hands near chest height between raises.');return}
+  if(state==='lost'){
+    if(!preparing&&now-(game.lastVisible??begin)>350){
+      say('Move back so your hands stay in view.','Keep hands near chest height between raises.')
+    }
+    return
+  }
   for(let i=11;i<=12;i++){
     const s=p[i],w=p[i+4]
     if(!game.visible[i-11])continue
@@ -121,18 +127,22 @@ function pose(now){
   else if(game.points)say('Switch sides!','Keep your hands apart and alternate above the gold lines.')
   else say('Go! Raise either hand.','Cross the gold shoulder line to score.')
 }
+function countdownTick(now){
+  if(now<begin){
+    $('count').textContent=Math.ceil((begin-now)/1000)
+    return
+  }
+  if(game.start!==null)return
+  game.start=begin
+  $('count').hidden=true
+  if(mode==='keys')say('Go! Alternate 6 and 7.','Press the keys or tap the hands.')
+  else say('Go! Alternate your arms.','Raise one hand above its shoulder at a time.')
+}
 function loop(id){
   function tick(){
     if(version!==id||done)return
     const now=performance.now()
-    if(begin!==null){
-      if(now<begin)$('count').textContent=Math.ceil((begin-now)/1000)
-      else if(game.start===null){
-        game.start=begin
-        $('count').hidden=true
-        say(mode==='keys'?'Go! Alternate 6 and 7.':'Go! Alternate your arms.',mode==='keys'?'Press the keys or tap the hands.':'Raise one hand above its shoulder at a time.')
-      }
-    }
+    if(begin!==null)countdownTick(now)
     if(game.left(now)&&mode==='camera'&&!video.hidden&&video.readyState>=2&&video.currentTime!==lastFrame){
       lastFrame=video.currentTime
       try{pose(now)}catch{fail('Tracking interrupted');return}

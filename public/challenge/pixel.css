@@ -1,5 +1,5 @@
 @font-face{font-family:Pixel;src:url(/pixel/press-start-2p-latin-400-normal.woff2) format("woff2");font-display:swap}
-:root{--pixel:Pixel,monospace;--page:#1b1224;--white:#2e1e39;--ink:#fff1d4;--sub:#e0c1c0;--pine:#96546c;--pine-dark:#814459;--gold:#ffd58e;--gold-ink:#ffd58e;--line:#795e7c;--pale:#4a3052;--rose:#ffb39b}
+:root{--pixel:Pixel,monospace;--page:#1b1224;--white:#2e1e39;--ink:#fff1d4;--sub:#e0c1c0;--pine:#96546c;--pine-dark:#814459;--gold:#ffd58e;--gold-ink:#ffd58e;--line:#795e7c;--pale:#4a3052;--rose:#ffb39b;--cut:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
 body{background:radial-gradient(ellipse at 50% 0,#49304c 0,transparent 62%),var(--page)}
 h1{font:clamp(1.28rem,3vw,2.45rem)/1.5 var(--pixel);text-transform:uppercase;color:var(--gold);letter-spacing:-.04em;text-shadow:2px 2px #8b4a56,4px 4px #1e1129}
 h2,h3,.brand{font-family:var(--body);letter-spacing:-.02em;font-weight:750}
@@ -63,9 +63,7 @@ input::placeholder{color:#715c67}
 .station-icon b{font:.76rem var(--pixel)}
 .icon-bethlehem{background:#653a50}.icon-star{background:#694438}.icon-67{background:#54355f}
 .score-header,.staff-view .page-lead{border:1px solid var(--line);box-shadow:3px 3px #170e20;padding:clamp(15px,3vw,31px);background:linear-gradient(95deg,#372344 63%,#5f3c59);position:relative}
-.score-header{padding-right:92px;overflow:hidden}
-.score-header::after{content:"";position:absolute;right:12px;top:18px;width:64px;aspect-ratio:1;background:center/contain no-repeat url(/pixel/star.png);image-rendering:pixelated;animation:board-spark 4s steps(2,end) infinite}
-@keyframes board-spark{0%,100%{opacity:.7}50%{opacity:1}}
+.score-header{overflow:hidden;background:none;border:0;box-shadow:none;padding:12px 0}
 .board-title h2{font-size:clamp(1.16rem,2vw,1.95rem)}
 .rank-list .rank,.rank-list .top-rank .rank{background:#513554;color:var(--gold);border:1px solid var(--line)}
 .rank-list .top-rank{background:#503246;color:#fff0d1}
@@ -106,7 +104,7 @@ input::placeholder{color:#715c67}
 .walker{position:absolute;top:62%;left:18%;width:5px;height:6px;background:#f9b586;box-shadow:0 -2px #4b2a3c,0 5px #719994,-2px 6px #719994,1px 9px #30263d;z-index:3;animation:walker 13s steps(23,end) infinite;opacity:0}
 @keyframes walker{0%,68%{opacity:0;transform:translate(0,0)}69%{opacity:1;transform:translate(0,0)}97%{opacity:1;transform:translate(63px,12px)}100%{opacity:0;transform:translate(67px,12px)}}
 .motion-paused *{animation-play-state:paused!important}
-@media(max-width:620px){.mobile-title-break{display:initial}.pass-hero h1{font-size:clamp(1.4rem,6vw,2.05rem);line-height:1.39}.score-header{padding-right:60px}.score-header::after{width:42px;right:8px}.header{min-height:62px}}
+@media(max-width:620px){.mobile-title-break{display:initial}.pass-hero h1{font-size:clamp(1.4rem,6vw,2.05rem);line-height:1.39}.header{min-height:62px}}
 @media(max-width:440px){.view-pass{padding-inline:12px}.brand{font-size:.78rem;white-space:normal}.brand-icon{width:29px;height:29px}.queue-banner p{font-size:.74rem}.register>div{flex-direction:row}.view-projector .boards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{
@@ -119,13 +117,10 @@ input::placeholder{color:#715c67}
   .sign-qr path{fill:#000}
 }
 
-:root{--cut:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
 canvas {image-rendering:pixelated}
 .firelight {width:auto;height:48px;filter:drop-shadow(0 0 4px #eb9b5899);animation:ember-glow 2s steps(3,end) infinite}
 @keyframes ember-glow {50%{filter:drop-shadow(0 0 7px #ffaf67bb)}}
 .sign-logo.firelight {height:38px}
-.score-header {background:none;border:0;box-shadow:none;padding:12px 0}
-.score-header::after {content:none}
 .projector-flame {position:absolute;right:12px;top:10px}
 .winter-frame {padding:4px;background:#a57483;margin:0 0 14px}
 .winter-scene {width:100%;display:block}

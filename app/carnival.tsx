@@ -80,7 +80,7 @@ function FinalScore({ station, turn, busy, onComplete }: { station: Station; tur
       <summary style={{cursor:"pointer"}}>{score ? "Review score" : "Enter a score manually"}</summary>
       <form className="score-form" onSubmit={submit}>
         <label>Final score<input aria-label="Final score" type="number" inputMode="numeric" min={0} max={216} step={1} required value={score} onChange={e => setScore(e.target.value)} placeholder="0–216"/></label>
-        <button className="primary" disabled={busy}>Save score and complete</button>
+        <button type="submit" className="primary" disabled={busy}>Save score and complete</button>
       </form>
     </details>
   </div>;
