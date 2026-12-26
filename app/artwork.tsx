@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { mountArtwork } from "./firelight-art";
+import { mountArtwork } from "../public/challenge/firelight-art.js";
 
 const art = {
   flame: [38, 58, "Firelight"],

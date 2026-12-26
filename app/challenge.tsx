@@ -4,7 +4,7 @@ import { Camera, X } from "lucide-react";
 
 type Props = { player?: string; disabled?: boolean; onScore?: (score: string) => void };
 
-export default function Challenge({ player, disabled, onScore }: Props) {
+export default function Challenge({ player, disabled, onScore }: Readonly<Props>) {
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
